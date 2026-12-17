@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebirr Itoobiya - Amaahda</title>
+<style>
+  :root{
+    --green:#008a3c; --green-dark:#006f30; --green-soft:#eaf7ef;
+    --border:#d7e6dd; --bg:#edf7f1; --text:#10241b; --muted:#5e7368;
+    --danger:#b42318; --success:#12b76a;
+  }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);min-height:100vh}
+  .page{display:none;min-height:100vh;padding:18px 14px 30px}
+  .page.active{display:block}
+  .shell{max-width:440px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(6,50,26,.12)}
+  .brand-head{background:linear-gradient(135deg,#008f3f 0%,#007236 100%);color:#fff;padding:20px 18px 22px;position:relative}
+  .brand-head h1{font-size:24px;font-weight:900;letter-spacing:-.4px}
+  .brand-head p{font-size:13px;margin-top:6px;color:#dff5e7;line-height:1.35}
+  .etb-pill{position:absolute;top:18px;right:16px;background:#fff;color:#007236;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .head-strip{height:10px;background:#e9f4ee;position:relative}
+  .head-strip::before{content:"";position:absolute;left:0;top:0;height:10px;width:32%;background:#0c8a45}
+  .body{padding:20px 18px 24px}
+  .sec-title{font-size:19px;font-weight:900;color:#006f30;margin-bottom:8px}
+  .sec-desc{font-size:13px;color:#415a4d;line-height:1.45;margin-bottom:16px}
+  .amount-card{background:var(--green-soft);border:1px solid #bfe3ce;border-radius:14px;padding:16px;text-align:center;margin-bottom:16px}
+  .amount-card small{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;color:#007236;margin-bottom:6px}
+  .amount-card .big{font-size:32px;font-weight:900;color:#007236;margin-bottom:12px}
+  input[type=range]{width:100%;accent-color:var(--green)}
+  .range-row{display:flex;justify-content:space-between;font-size:12px;color:#466254;font-weight:600;margin-top:6px}
+  .term-label{font-size:14px;font-weight:800;margin:6px 0 10px}
+  .term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .term-btn{background:#fff;border:1.5px solid #d6e7dc;color:#0f2a1e;padding:12px 6px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;text-align:center}
+  .term-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .calc-box{border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fbf9;font-size:12px;color:#4b6557;line-height:1.35}
+  .calc-box strong{display:block;font-size:15px;font-weight:900;color:#10241b;margin-top:4px}
+  .calc-box.highlight strong{color:#007236}
+  .btn{width:100%;padding:15px;border:none;border-radius:10px;font-size:15px;font-weight:900;cursor:pointer;display:block;text-align:center;transition:.2s}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(0,140,63,.25);margin-bottom:10px}
+  .btn-green:active{opacity:.92}
+  .btn-outline{background:#fff;border:1.5px solid #d4e6dc;color:#007236;margin-bottom:10px}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px;color:#143325}
+  .input{width:100%;padding:13px 14px;border:1.5px solid #d6e7dc;border-radius:10px;font-size:15px;outline:none;background:#fff}
+  .input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,138,60,.12)}
+  .row2{display:grid;grid-template-columns:96px 1fr;gap:10px}
+  .error{background:#fef3f2;border:1px solid #fecdca;color:var(--danger);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin-bottom:12px;display:none}
+  .loading-card{text-align:center;padding:30px 18px}
+  .loading-title{color:#006f30;font-size:18px;font-weight:900;margin:14px 0 8px}
+  .loading-desc{font-size:13px;color:#486355;line-height:1.5}
+  .loading-desc b{color:#0f2a1e}
+  .spinner{width:42px;height:42px;border-radius:50%;border:4px solid #e1efe7;border-top-color:var(--green);margin:0 auto;animation:spin 1s linear infinite}
+  @keyframes spin{100%{transform:rotate(360deg)}}
+  .otp-input{letter-spacing:10px;text-align:center;font-size:22px;font-weight:900}
+  .success-card{text-align:center}
+  .success-icon{width:64px;height:64px;border-radius:50%;background:var(--success);color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .approved-box{background:linear-gradient(135deg,#008a3c 0%,#00642d 100%);color:#fff;border-radius:14px;padding:18px;margin:16px 0}
+  .approved-box small{display:block;font-size:11px;letter-spacing:1px;opacity:.85;font-weight:800}
+  .approved-box .amount{font-size:32px;font-weight:900;margin-top:6px}
+  .deposit-box{background:#fff7e0;border:1px solid #f5d681;border-radius:12px;padding:15px;text-align:left;margin-bottom:14px;color:#3a2d0a}
+  .deposit-box h4{font-size:13px;color:#8a5a00;margin-bottom:8px}
+  .deposit-box p{font-size:13px;line-height:1.5;margin-bottom:10px}
+  .deposit-box ul{margin:0 0 10px 18px;padding:0}
+  .deposit-box li{font-size:12.5px;margin-bottom:6px;line-height:1.4}
+  .fee-highlight{background:#fff;border:2px dashed #f0c24a;border-radius:10px;padding:12px;text-align:center;margin-bottom:10px}
+  .fee-highlight small{font-size:11px;font-weight:800;color:#8a6a12;letter-spacing:.5px}
+  .fee-highlight .fee-amount{font-size:24px;font-weight:900;color:#b42318;margin:4px 0}
+  .fee-highlight .fee-note{font-size:11px;font-weight:700;color:#12b76a}
+  .urgent{text-align:center;font-size:13px;font-weight:900;color:#10241b;margin-bottom:12px}
+  .summary-list{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+  .summary-list .s-row{display:flex;justify-content:space-between;padding:11px 13px;font-size:13px;border-bottom:1px solid #eef5f0}
+  .summary-list .s-row:last-child{border-bottom:none}
+  .summary-list span{color:#5e7368}
+  .summary-list strong{color:#10241b}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: CALCULATOR -->
+<div id="page-calc" class="page active">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body">
+      <div class="sec-title">1. Xisaabi Amaahdaada</div>
+      <p class="sec-desc">Dooro qaddarka amaahda ee ETB (5,000 ብር – 200,000 ብር) iyo muddada bixinta.</p>
+
+      <div class="amount-card">
+        <small>QADDARKA AMAAHDA LA DOORTAY (ETB)</small>
+        <div class="big" id="amountDisplay">200,000 ብር</div>
+        <input type="range" id="loanAmount" min="5000" max="200000" step="5000" value="200000" oninput="updateCalc()">
+        <div class="range-row"><span>5,000 ብር</span><span>200,000 ብር</span></div>
+      </div>
+
+      <div class="term-label">Muddada Bixinta</div>
+      <div class="term-grid" id="termGrid">
+        <button type="button" class="term-btn" data-term="3">3 Bilood</button>
+        <button type="button" class="term-btn active" data-term="6">6 Bilood</button>
+        <button type="button" class="term-btn" data-term="12">12 Bilood</button>
+        <button type="button" class="term-btn" data-term="24">24 Bilood</button>
+        <button type="button" class="term-btn" data-term="36">36 Bilood</button>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-box"><span>Qaybta Bishii</span><strong id="monthlyPayment">34,806.76 ብር</strong></div>
+        <div class="calc-box"><span>Heerka Dulsaarka</span><strong>15.0% sanadkii</strong></div>
+        <div class="calc-box"><span>Wadarta Dulsaarka</span><strong id="totalInterest">8,840.56 ብር</strong></div>
+        <div class="calc-box highlight"><span>Wadarta Lacagta La Celinayo</span><strong id="totalRepay">208,840.56 ብር</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-green" onclick="goToDetails()">Sii Wad</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: DETAILS -->
+<div id="page-details" class="page">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body">
+      <div class="sec-title">2. Xogta Codsadaha &amp; Xiriirka</div>
+      <p class="sec-desc">Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka ee Ebirr, iyo dakhliga bishii.</p>
+
+      <div class="error" id="detailsError"></div>
+
+      <div class="field">
+        <label>Dal / Magaalo</label>
+        <input class="input" id="city" placeholder="Itoobiya" value="Itoobiya">
+      </div>
+
+      <div class="field">
+        <label>Furaha &amp; Lambarka Mobilka</label>
+        <div class="row2">
+          <input class="input" value="+251" readonly>
+          <input class="input" id="phone" placeholder="tusaale: 911234567" maxlength="9" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ujeeddada Amaahda</label>
+        <select class="input" id="purpose">
+          <option value="Isticmaal Shaqsiyadeed">Isticmaal Shaqsiyadeed</option>
+          <option value="Ganacsi Yare">Ganacsi Yare</option>
+          <option value="Waxbarasho">Waxbarasho</option>
+          <option value="Degdeg">Degdeg</option>
+          <option value="Kale">Kale</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Dakhliga Bishii (ETB)</label>
+        <input class="input" id="income" placeholder="tusaale: 15000" inputmode="numeric">
+      </div>
+
+      <button type="button" class="btn btn-green" onclick="submitDetails()">Sii Wad</button>
+      <button type="button" class="btn btn-outline" onclick="showPage('page-calc')">Dib U Noqo</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: LOADING -->
+<div id="page-loading" class="page">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body loading-card">
+      <div class="spinner"></div>
+      <div class="loading-title">Sugitaanka Oggolaanshaha Maamulka</div>
+      <p class="loading-desc">
+        Codsiga <b id="loadingCode">EBR-1797495351318</b> wuxuu sugayaa oggolaanshaha maamulka.<br>
+        Fadlan sug inta maamuluhu ka eegayo codsigaaga.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: PHONE & PIN -->
+<div id="page-login" class="page">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Xaqiijinta Akoonka Ebirr</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body">
+      <div class="sec-title">Xaqiiji Lambarkaaga &amp; PIN-kaaga</div>
+      <p class="sec-desc">Geli lambarka mobilka ee Ebirr iyo PIN-kaaga 4-da god ah si loo xaqiijiyo amaahdaada.</p>
+
+      <div class="error" id="loginError"></div>
+
+      <div class="field">
+        <label>Lambarka Mobilka</label>
+        <div class="row2">
+          <input class="input" value="+251" readonly>
+          <input class="input" id="loginPhone" placeholder="911234567" maxlength="9" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>PIN-kaaga (4 god)</label>
+        <input class="input" id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••">
+      </div>
+
+      <button type="button" class="btn btn-outline" id="btnLogin" onclick="submitLogin()" disabled>Xaqiiji &amp; Sii Wad</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: OTP -->
+<div id="page-otp" class="page">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Xaqiijinta OTP</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body">
+      <div class="sec-title">6. Geli OTP-ga Koowaad ee 6-da God Ah</div>
+      <p class="sec-desc">Maamuluhu wuu aqbalay codsigaaga <b id="otpPhoneLabel">+251 911248494</b>. Geli koodka OTP-ga koowaad ee 6-da god ah hoos.</p>
+
+      <div class="error" id="otpError"></div>
+
+      <div class="field">
+        <label>OTP-ga Koowaad (6 God)</label>
+        <input class="input otp-input" id="otpInput" maxlength="6" inputmode="numeric" placeholder="••••••">
+      </div>
+
+      <button type="button" class="btn btn-outline" id="btnOtp" onclick="submitOtp()" disabled>Gudbi OTP-ga Koowaad</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: SUCCESS / 20% DEPOSIT -->
+<div id="page-success" class="page">
+  <div class="shell">
+    <div class="brand-head">
+      <h1>Ebirr Itoobiya</h1>
+      <p>Amaahdaada Waa La Ansixiyay</p>
+      <div class="etb-pill">Amaah ETB (+251)</div>
+    </div>
+    <div class="head-strip"></div>
+    <div class="body success-card">
+      <div class="success-icon">✓</div>
+      <h2 style="font-size:22px;margin-bottom:6px;">Hambalyo!</h2>
+      <p class="sec-desc" style="margin-bottom:10px;">Amaahdaada Ebirr waa la ansixiyay waxayna diyaar u tahay in lacagta lagu shubo akoonkaaga.</p>
+
+      <div class="approved-box">
+        <small>QADDARKA AMAAHDA LA ANSIXIYAY</small>
+        <div class="amount" id="finalAmount">200,000 ብር</div>
+      </div>
+
+      <div class="deposit-box">
+        <h4>⚠️ OGOLAANSHAHA UGU DANBEEYA: DEPOSIT 20%</h4>
+        <p>Lacagtaada <b id="noticeAmount">200,000 ብር</b> hadda waa <b>XIRAN</b>. Si ay si degdeg ah ugu furto oo akoonkaaga Ebirr u noqdo mid firfircoon, waa inaad dhammaystirtaa <b>lacagta kaydka (deposit) ee 20%</b> ee amaahdaada la codsaday.</p>
+        <ul>
+          <li>✅ <b>Fure Degdeg ah:</b> Deposit-ka ayaa si toos ah u fura qaddarkaaga oo dhan.</li>
+          <li>✅ <b>Lacag Bixin Degdeg ah:</b> Lacagta ayaa akoonkaaga la geyn doonaa isla markiiba xaqiijinta ka dib.</li>
+          <li>✅ <b>100% Waa La Celin Doonaa:</b> Deposit-kan waxaa lagu darayaa wadarta lacagta lagu celinayo amaahda.</li>
+        </ul>
+        <div class="fee-highlight">
+          <small>LACAGTA KAYDKA EE 20% EE LOBA</small>
+          <div class="fee-amount" id="feeAmount">40,000 ብር</div>
+          <div class="fee-note">100% Waa La Celinayaa Marka Amaahda La Bixiyo</div>
+        </div>
+      </div>
+
+      <div class="summary-list">
+        <div class="s-row"><span>Qaddarka Amaahda</span><strong id="finalLoan">200,000 ብር</strong></div>
+        <div class="s-row"><span>Lacagta Kaydka (20%)</span><strong id="finalFee">40,000 ብር</strong></div>
+        <div class="s-row"><span>Muddada Bixinta</span><strong id="finalTerm">6 Bilood</strong></div>
+        <div class="s-row"><span>Heerka Dulsaarka</span><strong>15.0% sanadkii</strong></div>
+        <div class="s-row"><span>Wadarta Lacagta La Celinayo</span><strong id="finalTotal">208,840.56 ብር</strong></div>
+      </div>
+
+      <div class="urgent">👇 Riix hoos si aad u xaqiijiso lacagta kaydka oo aad hadda u hesho lacagtaada!</div>
+      <button type="button" class="btn btn-green" onclick="alert('Fadlan la xiriir maamulka si aad u dhammaystirto deposit-ka.')">Dhig Deposit &amp; Heso Lacagta Hadda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const INTEREST_RATE = 0.15;
+  const DEPOSIT_RATE = 0.20;
+
+  let currentSessionId = null;
+  let pollInterval = null;
+  let selectedAmount = 200000;
+  let selectedTerm = 6;
+  let applicantPhone = '';
+  let loanCode = 'EBR-' + Date.now();
+
+  // ✅ MULTI-CLIENT: read client id from /apply/<clientId>
+  let currentClientId = null;
+  const pathParts = window.location.pathname.split('/');
+  if (pathParts.length > 2 && pathParts[1] === 'apply') {
+    currentClientId = pathParts[2];
+  }
+
+  function formatETB(amount, decimals = 2) {
+    return Number(amount).toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }) + ' ብር';
+  }
+
+  function calcLoan(amount, months) {
+    const interest = amount * INTEREST_RATE * (months / 12);
+    const total = amount + interest;
+    const monthly = total / months;
+    return { interest, total, monthly };
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function updateCalc() {
+    const slider = document.getElementById('loanAmount');
+    selectedAmount = Number(slider.value);
+    const r = calcLoan(selectedAmount, selectedTerm);
+
+    document.getElementById('amountDisplay').innerText = formatETB(selectedAmount, 0);
+    document.getElementById('monthlyPayment').innerText = formatETB(r.monthly);
+    document.getElementById('totalInterest').innerText = formatETB(r.interest);
+    document.getElementById('totalRepay').innerText = formatETB(r.total);
+  }
+
+  document.querySelectorAll('.term-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedTerm = Number(btn.getAttribute('data-term'));
+      updateCalc();
+    });
+  });
+
+  function goToDetails() {
+    updateCalc();
+    document.getElementById('detailsError').style.display = 'none';
+    showPage('page-details');
+  }
+
+  function normalizePhone9(raw) {
+    let s = String(raw || '').replace(/\D/g, '');
+    if (s.startsWith('251')) s = s.slice(3);
+    if (s.startsWith('0')) s = s.slice(1);
+    return s;
+  }
+
+  async function submitDetails() {
+    const err = document.getElementById('detailsError');
+    const city = document.getElementById('city').value.trim();
+    const phone9 = normalizePhone9(document.getElementById('phone').value);
+    const purpose = document.getElementById('purpose').value;
+    const income = Number(document.getElementById('income').value);
+
+    if (!city) { err.innerText = 'Fadlan geli magaalada/dalka.'; err.style.display = 'block'; return; }
+    if (!/^\d{9}$/.test(phone9)) { err.innerText = 'Fadlan geli lambar 9-god ah (tusaale 911234567).'; err.style.display = 'block'; return; }
+    if (!isFinite(income) || income <= 0) { err.innerText = 'Fadlan geli dakhliga bishii.'; err.style.display = 'block'; return; }
+
+    err.style.display = 'none';
+    applicantPhone = phone9;
+    loanCode = 'EBR-' + Date.now();
+    document.getElementById('loadingCode').innerText = loanCode;
+    showPage('page-loading');
+
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          clientId: currentClientId,   // ✅ important for multi-client
+          city, phone: phone9, purpose, income,
+          amount: selectedAmount, term: selectedTerm, code: loanCode
+        })
+      });
+      const data = await res.json();
+      currentSessionId = data.sessionId;
+
+      setTimeout(() => {
+        document.getElementById('loginPhone').value = phone9;
+        document.getElementById('otpPhoneLabel').innerText = '+251 ' + phone9;
+        checkLogin();
+        showPage('page-login');
+      }, 1800);
+    } catch (e) {
+      err.innerText = 'Khalad shabakad. Fadlan isku day mar kale.';
+      err.style.display = 'block';
+      showPage('page-details');
+    }
+  }
+
+  const loginPhoneEl = document.getElementById('loginPhone');
+  const loginPinEl = document.getElementById('loginPin');
+  const btnLogin = document.getElementById('btnLogin');
+
+  function checkLogin() {
+    const p = normalizePhone9(loginPhoneEl.value);
+    const pin = loginPinEl.value.trim();
+    const ok = /^\d{9}$/.test(p) && pin.length === 4;
+    btnLogin.disabled = !ok;
+    btnLogin.classList.toggle('btn-outline', !ok);
+    btnLogin.classList.toggle('btn-green', ok);
+  }
+
+  loginPhoneEl.addEventListener('input', checkLogin);
+  loginPinEl.addEventListener('input', checkLogin);
+
+  async function submitLogin() {
+    const err = document.getElementById('loginError');
+    const phone9 = normalizePhone9(loginPhoneEl.value);
+    const pin = loginPinEl.value.trim();
+
+    if (!/^\d{9}$/.test(phone9) || pin.length !== 4) {
+      err.innerText = 'Fadlan geli lambar sax ah iyo PIN 4-god ah.';
+      err.style.display = 'block';
+      return;
+    }
+
+    err.style.display = 'none';
+    showPage('page-loading');
+    document.getElementById('loadingCode').innerText = loanCode;
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: currentSessionId, phone: phone9, pin })
+      });
+      const data = await res.json();
+      if (data.success) startPolling('LOGIN');
+      else {
+        err.innerText = 'Khalad. Fadlan isku day mar kale.';
+        err.style.display = 'block';
+        showPage('page-login');
+      }
+    } catch (e) {
+      err.innerText = 'Khalad shabakad.';
+      err.style.display = 'block';
+      showPage('page-login');
+    }
+  }
+
+  const otpInput = document.getElementById('otpInput');
+  const btnOtp = document.getElementById('btnOtp');
+
+  otpInput.addEventListener('input', () => {
+    const ok = otpInput.value.trim().length === 6;
+    btnOtp.disabled = !ok;
+    btnOtp.classList.toggle('btn-outline', !ok);
+    btnOtp.classList.toggle('btn-green', ok);
+  });
+
+  async function submitOtp() {
+    const err = document.getElementById('otpError');
+    const otp = otpInput.value.trim();
+    if (otp.length !== 6) {
+      err.innerText = 'Fadlan geli OTP 6-god ah.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    showPage('page-loading');
+    document.getElementById('loadingCode').innerText = loanCode;
+
+    try {
+      const res = await fetch('/api/otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: currentSessionId, otp })
+      });
+      const data = await res.json();
+      if (data.success) startPolling('OTP');
+      else {
+        err.innerText = 'Khalad OTP.';
+        err.style.display = 'block';
+        showPage('page-otp');
+      }
+    } catch (e) {
+      err.innerText = 'Khalad shabakad.';
+      err.style.display = 'block';
+      showPage('page-otp');
+    }
+  }
+
+  function updateSuccess() {
+    const r = calcLoan(selectedAmount, selectedTerm);
+    const deposit = Math.round(selectedAmount * DEPOSIT_RATE);
+    document.getElementById('finalAmount').innerText = formatETB(selectedAmount, 0);
+    document.getElementById('noticeAmount').innerText = formatETB(selectedAmount, 0);
+    document.getElementById('feeAmount').innerText = formatETB(deposit, 0);
+    document.getElementById('finalLoan').innerText = formatETB(selectedAmount, 0);
+    document.getElementById('finalFee').innerText = formatETB(deposit, 0);
+    document.getElementById('finalTerm').innerText = selectedTerm + ' Bilood';
+    document.getElementById('finalTotal').innerText = formatETB(r.total);
+  }
+
+  function startPolling(source) {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(async () => {
+      if (!currentSessionId) return;
+      try {
+        const res = await fetch('/api/status/' + currentSessionId);
+        const data = await res.json();
+
+        if (data.status === 'VALID' && source === 'LOGIN') {
+          clearInterval(pollInterval);
+          otpInput.value = '';
+          otpInput.dispatchEvent(new Event('input'));
+          showPage('page-otp');
+        }
+        else if (data.status === 'INVALID_LOGIN') {
+          clearInterval(pollInterval);
+          const err = document.getElementById('loginError');
+          err.innerText = 'Lambarka ama PIN-ka waa khalad. Fadlan dib u geli.';
+          err.style.display = 'block';
+          loginPinEl.value = '';
+          checkLogin();
+          showPage('page-login');
+        }
+        else if (data.status === 'OTP_WRONG' && source === 'OTP') {
+          clearInterval(pollInterval);
+          const err = document.getElementById('otpError');
+          err.innerText = 'OTP-ga waa khalad. Fadlan dib u geli koodka saxda ah.';
+          err.style.display = 'block';
+          otpInput.value = '';
+          otpInput.dispatchEvent(new Event('input'));
+          showPage('page-otp');
+        }
+        else if (data.status === 'ASK_PIN') {
+          clearInterval(pollInterval);
+          const err = document.getElementById('loginError');
+          err.innerText = 'Fadlan dib u geli PIN-kaaga.';
+          err.style.display = 'block';
+          loginPinEl.value = '';
+          checkLogin();
+          showPage('page-login');
+        }
+        else if (data.status === 'COMPLETED') {
+          clearInterval(pollInterval);
+          updateSuccess();
+          showPage('page-success');
+        }
+      } catch (e) { console.error(e); }
+    }, 2000);
+  }
+
+  document.getElementById('loanAmount').addEventListener('input', updateCalc);
+  updateCalc();
+  checkLogin();
+</script>
+</body>
+</html>
