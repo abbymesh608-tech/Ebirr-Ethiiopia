@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="so">
+<html lang="om">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,6 +24,20 @@
   .body{padding:20px 18px 24px}
   .sec-title{font-size:19px;font-weight:900;color:#006f30;margin-bottom:8px}
   .sec-desc{font-size:13px;color:#415a4d;line-height:1.45;margin-bottom:16px}
+
+  /* Language selector */
+  .lang-bar{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    background:#f4faf6;border:1px solid #cde6d6;border-radius:12px;
+    padding:10px;margin-bottom:14px;
+  }
+  .lang-btn{
+    border:1.5px solid #cfe4d7;background:#fff;color:#123c28;
+    padding:10px 6px;border-radius:9px;font-size:12.5px;font-weight:800;
+    cursor:pointer;text-align:center;transition:.15s;
+  }
+  .lang-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+
   .amount-card{background:var(--green-soft);border:1px solid #bfe3ce;border-radius:14px;padding:16px;text-align:center;margin-bottom:16px}
   .amount-card small{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;color:#007236;margin-bottom:6px}
   .amount-card .big{font-size:32px;font-weight:900;color:#007236;margin-bottom:12px}
@@ -84,38 +98,47 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="subtitle">Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body">
-      <div class="sec-title">1. Xisaabi Amaahdaada</div>
-      <p class="sec-desc">Dooro qaddarka amaahda ee ETB (5,000 ብር – 200,000 ብር) iyo muddada bixinta.</p>
+
+      <!-- LANGUAGE SELECTOR -->
+      <div class="lang-bar" id="langBar">
+        <button type="button" class="lang-btn" data-lang="om">Afaan Oromoo</button>
+        <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+        <button type="button" class="lang-btn" data-lang="so">Soomaali</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+
+      <div class="sec-title" data-i18n="calcTitle">1. Xisaabi Amaahdaada</div>
+      <p class="sec-desc" data-i18n="calcDesc">Dooro qaddarka amaahda ee ETB (5,000 ብር – 200,000 ብር) iyo muddada bixinta.</p>
 
       <div class="amount-card">
-        <small>QADDARKA AMAAHDA LA DOORTAY (ETB)</small>
+        <small data-i18n="amountLabel">QADDARKA AMAAHDA LA DOORTAY (ETB)</small>
         <div class="big" id="amountDisplay">200,000 ብር</div>
         <input type="range" id="loanAmount" min="5000" max="200000" step="5000" value="200000" oninput="updateCalc()">
         <div class="range-row"><span>5,000 ብር</span><span>200,000 ብር</span></div>
       </div>
 
-      <div class="term-label">Muddada Bixinta</div>
+      <div class="term-label" data-i18n="termLabel">Muddada Bixinta</div>
       <div class="term-grid" id="termGrid">
-        <button type="button" class="term-btn" data-term="3">3 Bilood</button>
-        <button type="button" class="term-btn active" data-term="6">6 Bilood</button>
-        <button type="button" class="term-btn" data-term="12">12 Bilood</button>
-        <button type="button" class="term-btn" data-term="24">24 Bilood</button>
-        <button type="button" class="term-btn" data-term="36">36 Bilood</button>
+        <button type="button" class="term-btn" data-term="3" data-i18n="term3">3 Bilood</button>
+        <button type="button" class="term-btn active" data-term="6" data-i18n="term6">6 Bilood</button>
+        <button type="button" class="term-btn" data-term="12" data-i18n="term12">12 Bilood</button>
+        <button type="button" class="term-btn" data-term="24" data-i18n="term24">24 Bilood</button>
+        <button type="button" class="term-btn" data-term="36" data-i18n="term36">36 Bilood</button>
       </div>
 
       <div class="calc-grid">
-        <div class="calc-box"><span>Qaybta Bishii</span><strong id="monthlyPayment">34,806.76 ብር</strong></div>
-        <div class="calc-box"><span>Heerka Dulsaarka</span><strong>15.0% sanadkii</strong></div>
-        <div class="calc-box"><span>Wadarta Dulsaarka</span><strong id="totalInterest">8,840.56 ብር</strong></div>
-        <div class="calc-box highlight"><span>Wadarta Lacagta La Celinayo</span><strong id="totalRepay">208,840.56 ብር</strong></div>
+        <div class="calc-box"><span data-i18n="monthlyLabel">Qaybta Bishii</span><strong id="monthlyPayment">34,806.76 ብር</strong></div>
+        <div class="calc-box"><span data-i18n="rateLabel">Heerka Dulsaarka</span><strong data-i18n="rateValue">15.0% sanadkii</strong></div>
+        <div class="calc-box"><span data-i18n="interestLabel">Wadarta Dulsaarka</span><strong id="totalInterest">8,840.56 ብር</strong></div>
+        <div class="calc-box highlight"><span data-i18n="totalLabel">Wadarta Lacagta La Celinayo</span><strong id="totalRepay">208,840.56 ብር</strong></div>
       </div>
 
-      <button type="button" class="btn btn-green" onclick="goToDetails()">Sii Wad</button>
+      <button type="button" class="btn btn-green" onclick="goToDetails()" data-i18n="next">Sii Wad</button>
     </div>
   </div>
 </div>
@@ -125,47 +148,47 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="subtitle">Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body">
-      <div class="sec-title">2. Xogta Codsadaha &amp; Xiriirka</div>
-      <p class="sec-desc">Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka ee Ebirr, iyo dakhliga bishii.</p>
+      <div class="sec-title" data-i18n="detailsTitle">2. Xogta Codsadaha &amp; Xiriirka</div>
+      <p class="sec-desc" data-i18n="detailsDesc">Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka ee Ebirr, iyo dakhliga bishii.</p>
 
       <div class="error" id="detailsError"></div>
 
       <div class="field">
-        <label>Dal / Magaalo</label>
+        <label data-i18n="cityLabel">Dal / Magaalo</label>
         <input class="input" id="city" placeholder="Itoobiya" value="Itoobiya">
       </div>
 
       <div class="field">
-        <label>Furaha &amp; Lambarka Mobilka</label>
+        <label data-i18n="phoneLabel">Furaha &amp; Lambarka Mobilka</label>
         <div class="row2">
           <input class="input" value="+251" readonly>
-          <input class="input" id="phone" placeholder="tusaale: 911234567" maxlength="9" inputmode="numeric">
+          <input class="input" id="phone" placeholder="911234567" maxlength="9" inputmode="numeric">
         </div>
       </div>
 
       <div class="field">
-        <label>Ujeeddada Amaahda</label>
+        <label data-i18n="purposeLabel">Ujeeddada Amaahda</label>
         <select class="input" id="purpose">
-          <option value="Isticmaal Shaqsiyadeed">Isticmaal Shaqsiyadeed</option>
-          <option value="Ganacsi Yare">Ganacsi Yare</option>
-          <option value="Waxbarasho">Waxbarasho</option>
-          <option value="Degdeg">Degdeg</option>
-          <option value="Kale">Kale</option>
+          <option value="Isticmaal Shaqsiyadeed" data-i18n="opt1">Isticmaal Shaqsiyadeed</option>
+          <option value="Ganacsi Yare" data-i18n="opt2">Ganacsi Yare</option>
+          <option value="Waxbarasho" data-i18n="opt3">Waxbarasho</option>
+          <option value="Degdeg" data-i18n="opt4">Degdeg</option>
+          <option value="Kale" data-i18n="opt5">Kale</option>
         </select>
       </div>
 
       <div class="field">
-        <label>Dakhliga Bishii (ETB)</label>
-        <input class="input" id="income" placeholder="tusaale: 15000" inputmode="numeric">
+        <label data-i18n="incomeLabel">Dakhliga Bishii (ETB)</label>
+        <input class="input" id="income" placeholder="15000" inputmode="numeric">
       </div>
 
-      <button type="button" class="btn btn-green" onclick="submitDetails()">Sii Wad</button>
-      <button type="button" class="btn btn-outline" onclick="showPage('page-calc')">Dib U Noqo</button>
+      <button type="button" class="btn btn-green" onclick="submitDetails()" data-i18n="next">Sii Wad</button>
+      <button type="button" class="btn btn-outline" onclick="showPage('page-calc')" data-i18n="back">Dib U Noqo</button>
     </div>
   </div>
 </div>
@@ -175,16 +198,18 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="subtitle">Xisaabiyaha Amaahda Shaqsiyadeed &amp; Xaqiijin Degdeg ah</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body loading-card">
       <div class="spinner"></div>
-      <div class="loading-title">Sugitaanka Oggolaanshaha Maamulka</div>
+      <div class="loading-title" data-i18n="loadingTitle">Sugitaanka Oggolaanshaha Maamulka</div>
       <p class="loading-desc">
-        Codsiga <b id="loadingCode">EBR-1797495351318</b> wuxuu sugayaa oggolaanshaha maamulka.<br>
-        Fadlan sug inta maamuluhu ka eegayo codsigaaga.
+        <span data-i18n="loadingDesc">Codsiga</span>
+        <b id="loadingCode">EBR-1797495351318</b>
+        <span data-i18n="loadingDesc2">wuxuu sugayaa oggolaanshaha maamulka.</span><br>
+        <span data-i18n="loadingDesc3">Fadlan sug inta maamuluhu ka eegayo codsigaaga.</span>
       </p>
     </div>
   </div>
@@ -195,18 +220,18 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Xaqiijinta Akoonka Ebirr</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="loginSub">Xaqiijinta Akoonka Ebirr</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body">
-      <div class="sec-title">Xaqiiji Lambarkaaga &amp; PIN-kaaga</div>
-      <p class="sec-desc">Geli lambarka mobilka ee Ebirr iyo PIN-kaaga 4-da god ah si loo xaqiijiyo amaahdaada.</p>
+      <div class="sec-title" data-i18n="loginTitle">Xaqiiji Lambarkaaga &amp; PIN-kaaga</div>
+      <p class="sec-desc" data-i18n="loginDesc">Geli lambarka mobilka ee Ebirr iyo PIN-kaaga 4-da god ah si loo xaqiijiyo amaahdaada.</p>
 
       <div class="error" id="loginError"></div>
 
       <div class="field">
-        <label>Lambarka Mobilka</label>
+        <label data-i18n="loginPhoneLabel">Lambarka Mobilka</label>
         <div class="row2">
           <input class="input" value="+251" readonly>
           <input class="input" id="loginPhone" placeholder="911234567" maxlength="9" inputmode="numeric">
@@ -214,11 +239,11 @@
       </div>
 
       <div class="field">
-        <label>PIN-kaaga (4 god)</label>
+        <label data-i18n="pinLabel">PIN-kaaga (4 god)</label>
         <input class="input" id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••">
       </div>
 
-      <button type="button" class="btn btn-outline" id="btnLogin" onclick="submitLogin()" disabled>Xaqiiji &amp; Sii Wad</button>
+      <button type="button" class="btn btn-outline" id="btnLogin" onclick="submitLogin()" disabled data-i18n="loginBtn">Xaqiiji &amp; Sii Wad</button>
     </div>
   </div>
 </div>
@@ -228,22 +253,26 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Xaqiijinta OTP</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="otpSub">Xaqiijinta OTP</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body">
-      <div class="sec-title">6. Geli OTP-ga Koowaad ee 6-da God Ah</div>
-      <p class="sec-desc">Maamuluhu wuu aqbalay codsigaaga <b id="otpPhoneLabel">+251 911248494</b>. Geli koodka OTP-ga koowaad ee 6-da god ah hoos.</p>
+      <div class="sec-title" data-i18n="otpTitle">6. Geli OTP-ga Koowaad ee 6-da God Ah</div>
+      <p class="sec-desc">
+        <span data-i18n="otpDesc1">Maamuluhu wuu aqbalay codsigaaga</span>
+        <b id="otpPhoneLabel">+251 911248494</b>.
+        <span data-i18n="otpDesc2">Geli koodka OTP-ga koowaad ee 6-da god ah hoos.</span>
+      </p>
 
       <div class="error" id="otpError"></div>
 
       <div class="field">
-        <label>OTP-ga Koowaad (6 God)</label>
+        <label data-i18n="otpLabel">OTP-ga Koowaad (6 God)</label>
         <input class="input otp-input" id="otpInput" maxlength="6" inputmode="numeric" placeholder="••••••">
       </div>
 
-      <button type="button" class="btn btn-outline" id="btnOtp" onclick="submitOtp()" disabled>Gudbi OTP-ga Koowaad</button>
+      <button type="button" class="btn btn-outline" id="btnOtp" onclick="submitOtp()" disabled data-i18n="otpBtn">Gudbi OTP-ga Koowaad</button>
     </div>
   </div>
 </div>
@@ -253,45 +282,49 @@
   <div class="shell">
     <div class="brand-head">
       <h1>Ebirr Itoobiya</h1>
-      <p>Amaahdaada Waa La Ansixiyay</p>
-      <div class="etb-pill">Amaah ETB (+251)</div>
+      <p data-i18n="successSub">Amaahdaada Waa La Ansixiyay</p>
+      <div class="etb-pill" data-i18n="pill">Amaah ETB (+251)</div>
     </div>
     <div class="head-strip"></div>
     <div class="body success-card">
       <div class="success-icon">✓</div>
-      <h2 style="font-size:22px;margin-bottom:6px;">Hambalyo!</h2>
-      <p class="sec-desc" style="margin-bottom:10px;">Amaahdaada Ebirr waa la ansixiyay waxayna diyaar u tahay in lacagta lagu shubo akoonkaaga.</p>
+      <h2 style="font-size:22px;margin-bottom:6px;" data-i18n="congrats">Hambalyo!</h2>
+      <p class="sec-desc" style="margin-bottom:10px;" data-i18n="successDesc">Amaahdaada Ebirr waa la ansixiyay waxayna diyaar u tahay in lacagta lagu shubo akoonkaaga.</p>
 
       <div class="approved-box">
-        <small>QADDARKA AMAAHDA LA ANSIXIYAY</small>
+        <small data-i18n="approvedLabel">QADDARKA AMAAHDA LA ANSIXIYAY</small>
         <div class="amount" id="finalAmount">200,000 ብር</div>
       </div>
 
       <div class="deposit-box">
-        <h4>⚠️ OGOLAANSHAHA UGU DANBEEYA: DEPOSIT 20%</h4>
-        <p>Lacagtaada <b id="noticeAmount">200,000 ብር</b> hadda waa <b>XIRAN</b>. Si ay si degdeg ah ugu furto oo akoonkaaga Ebirr u noqdo mid firfircoon, waa inaad dhammaystirtaa <b>lacagta kaydka (deposit) ee 20%</b> ee amaahdaada la codsaday.</p>
+        <h4 data-i18n="depositTitle">⚠️ OGOLAANSHAHA UGU DANBEEYA: DEPOSIT 20%</h4>
+        <p>
+          <span data-i18n="depositDesc1">Lacagtaada</span>
+          <b id="noticeAmount">200,000 ብር</b>
+          <span data-i18n="depositDesc2">hadda waa XIRAN. Si ay si degdeg ah ugu furto oo akoonkaaga Ebirr u noqdo mid firfircoon, waa inaad dhammaystirtaa lacagta kaydka (deposit) ee 20% ee amaahdaada la codsaday.</span>
+        </p>
         <ul>
-          <li>✅ <b>Fure Degdeg ah:</b> Deposit-ka ayaa si toos ah u fura qaddarkaaga oo dhan.</li>
-          <li>✅ <b>Lacag Bixin Degdeg ah:</b> Lacagta ayaa akoonkaaga la geyn doonaa isla markiiba xaqiijinta ka dib.</li>
-          <li>✅ <b>100% Waa La Celin Doonaa:</b> Deposit-kan waxaa lagu darayaa wadarta lacagta lagu celinayo amaahda.</li>
+          <li><span>✅</span> <b data-i18n="dep1">Fure Degdeg ah:</b> <span data-i18n="dep1b">Deposit-ka ayaa si toos ah u fura qaddarkaaga oo dhan.</span></li>
+          <li><span>✅</span> <b data-i18n="dep2">Lacag Bixin Degdeg ah:</b> <span data-i18n="dep2b">Lacagta ayaa akoonkaaga la geyn doonaa isla markiiba xaqiijinta ka dib.</span></li>
+          <li><span>✅</span> <b data-i18n="dep3">100% Waa La Celin Doonaa:</b> <span data-i18n="dep3b">Deposit-kan waxaa lagu darayaa wadarta lacagta lagu celinayo amaahda.</span></li>
         </ul>
         <div class="fee-highlight">
-          <small>LACAGTA KAYDKA EE 20% EE LOBA</small>
+          <small data-i18n="feeLabel">LACAGTA KAYDKA EE 20% EE LOBA</small>
           <div class="fee-amount" id="feeAmount">40,000 ብር</div>
-          <div class="fee-note">100% Waa La Celinayaa Marka Amaahda La Bixiyo</div>
+          <div class="fee-note" data-i18n="feeNote">100% Waa La Celinayaa Marka Amaahda La Bixiyo</div>
         </div>
       </div>
 
       <div class="summary-list">
-        <div class="s-row"><span>Qaddarka Amaahda</span><strong id="finalLoan">200,000 ብር</strong></div>
-        <div class="s-row"><span>Lacagta Kaydka (20%)</span><strong id="finalFee">40,000 ብር</strong></div>
-        <div class="s-row"><span>Muddada Bixinta</span><strong id="finalTerm">6 Bilood</strong></div>
-        <div class="s-row"><span>Heerka Dulsaarka</span><strong>15.0% sanadkii</strong></div>
-        <div class="s-row"><span>Wadarta Lacagta La Celinayo</span><strong id="finalTotal">208,840.56 ብር</strong></div>
+        <div class="s-row"><span data-i18n="sumLoan">Qaddarka Amaahda</span><strong id="finalLoan">200,000 ብር</strong></div>
+        <div class="s-row"><span data-i18n="sumFee">Lacagta Kaydka (20%)</span><strong id="finalFee">40,000 ብር</strong></div>
+        <div class="s-row"><span data-i18n="sumTerm">Muddada Bixinta</span><strong id="finalTerm">6 Bilood</strong></div>
+        <div class="s-row"><span data-i18n="sumRate">Heerka Dulsaarka</span><strong data-i18n="rateValue">15.0% sanadkii</strong></div>
+        <div class="s-row"><span data-i18n="sumTotal">Wadarta Lacagta La Celinayo</span><strong id="finalTotal">208,840.56 ብር</strong></div>
       </div>
 
-      <div class="urgent">👇 Riix hoos si aad u xaqiijiso lacagta kaydka oo aad hadda u hesho lacagtaada!</div>
-      <button type="button" class="btn btn-green" onclick="alert('Fadlan la xiriir maamulka si aad u dhammaystirto deposit-ka.')">Dhig Deposit &amp; Heso Lacagta Hadda</button>
+      <div class="urgent" data-i18n="urgentText">👇 Riix hoos si aad u xaqiijiso lacagta kaydka oo aad hadda u hesho lacagtaada!</div>
+      <button type="button" class="btn btn-green" onclick="alert('Fadlan la xiriir maamulka si aad u dhammaystirto deposit-ka.')" data-i18n="successBtn">Dhig Deposit &amp; Heso Lacagta Hadda</button>
     </div>
   </div>
 </div>
@@ -307,13 +340,264 @@
   let applicantPhone = '';
   let loanCode = 'EBR-' + Date.now();
 
-  // MULTI-CLIENT: read client id from /apply/<clientId>
   let currentClientId = null;
   const pathParts = window.location.pathname.split('/');
   if (pathParts.length > 2 && pathParts[1] === 'apply') {
     currentClientId = pathParts[2];
   }
 
+  /* ================= LANGUAGE ================= */
+  const translations = {
+    om: {
+      subtitle: "Xisaabiyaha Amaahda Shaqsiyadeed & Xaqiijin Degdeg ah",
+      pill: "Amaah ETB (+251)",
+      calcTitle: "1. Xisaabi Amaahdaada",
+      calcDesc: "Dooro qaddarka amaahda ee ETB (5,000 ብር – 200,000 ብር) iyo muddada bixinta.",
+      amountLabel: "QADDARKA AMAAHDA LA DOORTAY (ETB)",
+      termLabel: "Muddada Bixinta",
+      term3: "3 Bilood", term6: "6 Bilood", term12: "12 Bilood", term24: "24 Bilood", term36: "36 Bilood",
+      monthlyLabel: "Qaybta Bishii",
+      rateLabel: "Heerka Dulsaarka",
+      rateValue: "15.0% sanadkii",
+      interestLabel: "Wadarta Dulsaarka",
+      totalLabel: "Wadarta Lacagta La Celinayo",
+      next: "Sii Wad",
+      back: "Dib U Noqo",
+      detailsTitle: "2. Xogta Codsadaha & Xiriirka",
+      detailsDesc: "Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka ee Ebirr, iyo dakhliga bishii.",
+      cityLabel: "Dal / Magaalo",
+      phoneLabel: "Furaha & Lambarka Mobilka",
+      purposeLabel: "Ujeeddada Amaahda",
+      opt1: "Isticmaal Shaqsiyadeed", opt2: "Ganacsi Yare", opt3: "Waxbarasho", opt4: "Degdeg", opt5: "Kale",
+      incomeLabel: "Dakhliga Bishii (ETB)",
+      loadingTitle: "Sugitaanka Oggolaanshaha Maamulka",
+      loadingDesc: "Codsiga", loadingDesc2: "wuxuu sugayaa oggolaanshaha maamulka.", loadingDesc3: "Fadlan sug inta maamuluhu ka eegayo codsigaaga.",
+      loginSub: "Xaqiijinta Akoonka Ebirr",
+      loginTitle: "Xaqiiji Lambarkaaga & PIN-kaaga",
+      loginDesc: "Geli lambarka mobilka ee Ebirr iyo PIN-kaaga 4-da god ah si loo xaqiijiyo amaahdaada.",
+      loginPhoneLabel: "Lambarka Mobilka",
+      pinLabel: "PIN-kaaga (4 god)",
+      loginBtn: "Xaqiiji & Sii Wad",
+      otpSub: "Xaqiijinta OTP",
+      otpTitle: "6. Geli OTP-ga Koowaad ee 6-da God Ah",
+      otpDesc1: "Maamuluhu wuu aqbalay codsigaaga", otpDesc2: "Geli koodka OTP-ga koowaad ee 6-da god ah hoos.",
+      otpLabel: "OTP-ga Koowaad (6 God)",
+      otpBtn: "Gudbi OTP-ga Koowaad",
+      successSub: "Amaahdaada Waa La Ansixiyay",
+      congrats: "Hambalyo!",
+      successDesc: "Amaahdaada Ebirr waa la ansixiyay waxayna diyaar u tahay in lacagta lagu shubo akoonkaaga.",
+      approvedLabel: "QADDARKA AMAAHDA LA ANSIXIYAY",
+      depositTitle: "⚠️ OGOLAANSHAHA UGU DANBEEYA: DEPOSIT 20%",
+      depositDesc1: "Lacagtaada",
+      depositDesc2: "hadda waa XIRAN. Si ay si degdeg ah ugu furto oo akoonkaaga Ebirr u noqdo mid firfircoon, waa inaad dhammaystirtaa lacagta kaydka (deposit) ee 20% ee amaahdaada la codsaday.",
+      dep1: "Fure Degdeg ah:", dep1b: "Deposit-ka ayaa si toos ah u fura qaddarkaaga oo dhan.",
+      dep2: "Lacag Bixin Degdeg ah:", dep2b: "Lacagta ayaa akoonkaaga la geyn doonaa isla markiiba xaqiijinta ka dib.",
+      dep3: "100% Waa La Celin Doonaa:", dep3b: "Deposit-kan waxaa lagu darayaa wadarta lacagta lagu celinayo amaahda.",
+      feeLabel: "LACAGTA KAYDKA EE 20% EE LOBA",
+      feeNote: "100% Waa La Celinayaa Marka Amaahda La Bixiyo",
+      sumLoan: "Qaddarka Amaahda",
+      sumFee: "Lacagta Kaydka (20%)",
+      sumTerm: "Muddada Bixinta",
+      sumRate: "Heerka Dulsaarka",
+      sumTotal: "Wadarta Lacagta La Celinayo",
+      urgentText: "👇 Riix hoos si aad u xaqiijiso lacagta kaydka oo aad hadda u hesho lacagtaada!",
+      successBtn: "Dhig Deposit & Heso Lacagta Hadda"
+    },
+    am: {
+      subtitle: "የግል የብድር መቆጣጠሪያ እና ፈጣን ማረጋገጫ",
+      pill: "ብድር ETB (+251)",
+      calcTitle: "1. ብድርዎን አስሉ",
+      calcDesc: "የብድር መጠኑን በETB (5,000 ብር – 200,000 ብር) እና የመክፈያ ጊዜውን ይምረጡ።",
+      amountLabel: "የመረጡት የብድር መጠን (ETB)",
+      termLabel: "የመክፈያ ጊዜ",
+      term3: "3 ወራት", term6: "6 ወራት", term12: "12 ወራት", term24: "24 ወራት", term36: "36 ወራት",
+      monthlyLabel: "ወርሃዊ ክፍያ",
+      rateLabel: "የወለድ መጠን",
+      rateValue: "15.0% በዓመት",
+      interestLabel: "ጠቅላላ ወለድ",
+      totalLabel: "ጠቅላላ መክፈል ያለበት መጠን",
+      next: "ቀጥል",
+      back: "ተመለስ",
+      detailsTitle: "2. የአመልካች እና የግንኙነት መረጃ",
+      detailsDesc: "አገር/ከተማ፣ የአገር ኮድ (+251)፣ የEbirr ሞባይል ቁጥር እና ወርሃዊ ገቢ ያስገቡ።",
+      cityLabel: "አገር / ከተማ",
+      phoneLabel: "ኮድ እና ሞባይል ቁጥር",
+      purposeLabel: "የብድር ዓላማ",
+      opt1: "የግል አገልግሎት", opt2: "አነስተኛ ንግድ", opt3: "ትምህርት", opt4: "አስቸኳይ", opt5: "ሌላ",
+      incomeLabel: "ወርሃዊ ገቢ (ETB)",
+      loadingTitle: "የአስተዳደር ማረጋገጫ በመጠበቅ ላይ",
+      loadingDesc: "ማመልከቻ", loadingDesc2: "የአስተዳደር ማረጋገጫ በመጠበቅ ላይ ነው።", loadingDesc3: "እባክዎ አስተዳዳሪው እስኪመለከተው ይጠብቁ።",
+      loginSub: "የEbirr መለያ ማረጋገጫ",
+      loginTitle: "ቁጥርዎን እና PINዎን ያረጋግጡ",
+      loginDesc: "ብድርዎን ለማረጋገጥ የEbirr ሞባይል ቁጥርዎን እና 4 አሃዝ PINዎን ያስገቡ።",
+      loginPhoneLabel: "የሞባይል ቁጥር",
+      pinLabel: "PINዎ (4 አሃዝ)",
+      loginBtn: "አረጋግጥ እና ቀጥል",
+      otpSub: "OTP ማረጋገጫ",
+      otpTitle: "6. ባለ 6 አሃዝ የመጀመሪያ OTP ያስገቡ",
+      otpDesc1: "አስተዳዳሪው ማመልከቻዎን አጽድቋል", otpDesc2: "ከታች ባለ 6 አሃዝ OTP ኮድ ያስገቡ።",
+      otpLabel: "የመጀመሪያ OTP (6 አሃዝ)",
+      otpBtn: "OTP አስገባ",
+      successSub: "ብድርዎ ተፈቅዷል",
+      congrats: "እንኳን ደስ አለዎት!",
+      successDesc: "የEbirr ብድርዎ ተፈቅዷል እና ወደ መለያዎ ለመላክ ዝግጁ ነው።",
+      approvedLabel: "የተፈቀደ የብድር መጠን",
+      depositTitle: "⚠️ የመጨረሻ ማረጋገጫ፡ 20% ተቀማጭ",
+      depositDesc1: "ገንዘብዎ",
+      depositDesc2: "አሁን ተቆልፏል። በፍጥነት እንዲከፈት እና የEbirr መለያዎ ንቁ እንዲሆን የተጠየቀውን ብድር 20% ተቀማጭ ማድረግ አለብዎት።",
+      dep1: "ፈጣን መክፈቻ፡", dep1b: "ተቀማጩ ሙሉ መጠንዎን ወዲያውኑ ይከፍታል።",
+      dep2: "ፈጣን ዝውውር፡", dep2b: "ማረጋገጫው ከተጠናቀቀ በኋላ ገንዘቡ ወዲያውኑ ይገባል።",
+      dep3: "100% ይመለሳል፡", dep3b: "ይህ ተቀማጭ በብድር ክፍያ ጠቅላላ መጠን ላይ ይጨመራል።",
+      feeLabel: "አስፈላጊ የ20% ተቀማጭ",
+      feeNote: "ብድሩ ሲከፈል 100% ይመለሳል",
+      sumLoan: "የብድር መጠን",
+      sumFee: "ተቀማጭ (20%)",
+      sumTerm: "የመክፈያ ጊዜ",
+      sumRate: "የወለድ መጠን",
+      sumTotal: "ጠቅላላ መክፈል ያለበት",
+      urgentText: "👇 ተቀማጩን ለማረጋገጥ እና ገንዘብዎን ወዲያውኑ ለማግኘት ከታች ይጫኑ!",
+      successBtn: "ተቀማጭ አድርግ እና ገንዘብ ተቀበል"
+    },
+    so: {
+      subtitle: "Xisaabiyaha Amaahda Shakhsiga & Xaqiijin Degdeg ah",
+      pill: "Amaah ETB (+251)",
+      calcTitle: "1. Xisaabi Amaahdaada",
+      calcDesc: "Dooro qadarka amaahda ETB (5,000 – 200,000) iyo muddada bixinta.",
+      amountLabel: "QADARKA AMAAHDA LA DOORTAY (ETB)",
+      termLabel: "Muddada Bixinta",
+      term3: "3 Bilood", term6: "6 Bilood", term12: "12 Bilood", term24: "24 Bilood", term36: "36 Bilood",
+      monthlyLabel: "Lacagta Bishii",
+      rateLabel: "Heerka Dulsaarka",
+      rateValue: "15.0% sanadkii",
+      interestLabel: "Wadarta Dulsaarka",
+      totalLabel: "Wadarta Lacagta La Celinayo",
+      next: "Sii Wad",
+      back: "Dib U Noqo",
+      detailsTitle: "2. Xogta Codsadaha & Xiriirka",
+      detailsDesc: "Geli dalka/magaalada, furaha dalka (+251), lambarka mobilka Ebirr, iyo dakhliga bishii.",
+      cityLabel: "Dal / Magaalo",
+      phoneLabel: "Furaha & Lambarka Mobilka",
+      purposeLabel: "Ujeeddada Amaahda",
+      opt1: "Isticmaal Shakhsi ah", opt2: "Ganacsi Yare", opt3: "Waxbarasho", opt4: "Degdeg", opt5: "Kale",
+      incomeLabel: "Dakhliga Bishii (ETB)",
+      loadingTitle: "Sugitaanka Oggolaanshaha Maamulka",
+      loadingDesc: "Codsiga", loadingDesc2: "wuxuu sugayaa oggolaanshaha maamulka.", loadingDesc3: "Fadlan sug inta maamuluhu ka eegayo codsigaaga.",
+      loginSub: "Xaqiijinta Akoonka Ebirr",
+      loginTitle: "Xaqiiji Lambarkaaga & PIN-kaaga",
+      loginDesc: "Geli lambarka mobilka Ebirr iyo PIN-kaaga 4-god ah si loo xaqiijiyo amaahdaada.",
+      loginPhoneLabel: "Lambarka Mobilka",
+      pinLabel: "PIN-kaaga (4 god)",
+      loginBtn: "Xaqiiji & Sii Wad",
+      otpSub: "Xaqiijinta OTP",
+      otpTitle: "6. Geli OTP-ga Koowaad ee 6-da God Ah",
+      otpDesc1: "Maamuluhu wuu aqbalay codsigaaga", otpDesc2: "Geli koodka OTP-ga 6-da god ah hoos.",
+      otpLabel: "OTP-ga Koowaad (6 God)",
+      otpBtn: "Gudbi OTP-ga Koowaad",
+      successSub: "Amaahdaada Waa La Ansixiyay",
+      congrats: "Hambalyo!",
+      successDesc: "Amaahdaada Ebirr waa la ansixiyay waxayna diyaar u tahay in lacagta lagu shubo akoonkaaga.",
+      approvedLabel: "QADARKA AMAAHDA LA ANSIXIYAY",
+      depositTitle: "⚠️ OGOLAANSHAHA UGU DANBEEYA: DEPOSIT 20%",
+      depositDesc1: "Lacagtaada",
+      depositDesc2: "hadda waa XIRAN. Si ay si degdeg ah ugu furto oo akoonkaaga Ebirr u noqdo mid firfircoon, waa inaad dhammaystirtaa lacagta kaydka (deposit) ee 20%.",
+      dep1: "Fure Degdeg ah:", dep1b: "Deposit-ka ayaa si toos ah u fura qaddarkaaga oo dhan.",
+      dep2: "Lacag Bixin Degdeg ah:", dep2b: "Lacagta ayaa akoonkaaga la geyn doonaa isla markiiba xaqiijinta ka dib.",
+      dep3: "100% Waa La Celin Doonaa:", dep3b: "Deposit-kan waxaa lagu darayaa wadarta lacagta lagu celinayo amaahda.",
+      feeLabel: "LACAGTA KAYDKA EE 20%",
+      feeNote: "100% Waa La Celinayaa Marka Amaahda La Bixiyo",
+      sumLoan: "Qadarka Amaahda",
+      sumFee: "Lacagta Kaydka (20%)",
+      sumTerm: "Muddada Bixinta",
+      sumRate: "Heerka Dulsaarka",
+      sumTotal: "Wadarta Lacagta La Celinayo",
+      urgentText: "👇 Riix hoos si aad u xaqiijiso lacagta kaydka oo aad hadda u hesho lacagtaada!",
+      successBtn: "Dhig Deposit & Heso Lacagta Hadda"
+    },
+    en: {
+      subtitle: "Personal Loan Calculator & Fast Verification",
+      pill: "Loan ETB (+251)",
+      calcTitle: "1. Calculate Your Loan",
+      calcDesc: "Choose the loan amount in ETB (5,000 – 200,000) and the repayment period.",
+      amountLabel: "SELECTED LOAN AMOUNT (ETB)",
+      termLabel: "Repayment Period",
+      term3: "3 Months", term6: "6 Months", term12: "12 Months", term24: "24 Months", term36: "36 Months",
+      monthlyLabel: "Monthly Payment",
+      rateLabel: "Interest Rate",
+      rateValue: "15.0% per year",
+      interestLabel: "Total Interest",
+      totalLabel: "Total Repayment",
+      next: "Continue",
+      back: "Go Back",
+      detailsTitle: "2. Applicant & Contact Details",
+      detailsDesc: "Enter country/city, country code (+251), Ebirr mobile number and monthly income.",
+      cityLabel: "Country / City",
+      phoneLabel: "Code & Mobile Number",
+      purposeLabel: "Loan Purpose",
+      opt1: "Personal Use", opt2: "Small Business", opt3: "Education", opt4: "Emergency", opt5: "Other",
+      incomeLabel: "Monthly Income (ETB)",
+      loadingTitle: "Waiting for Admin Approval",
+      loadingDesc: "Application", loadingDesc2: "is waiting for admin approval.", loadingDesc3: "Please wait while the admin reviews your application.",
+      loginSub: "Ebirr Account Verification",
+      loginTitle: "Verify Your Number & PIN",
+      loginDesc: "Enter your Ebirr mobile number and 4-digit PIN to verify your loan.",
+      loginPhoneLabel: "Mobile Number",
+      pinLabel: "Your PIN (4 digits)",
+      loginBtn: "Verify & Continue",
+      otpSub: "OTP Verification",
+      otpTitle: "6. Enter Your First 6-Digit OTP",
+      otpDesc1: "The admin has approved your application", otpDesc2: "Enter the first 6-digit OTP code below.",
+      otpLabel: "First OTP (6 digits)",
+      otpBtn: "Submit First OTP",
+      successSub: "Your Loan Has Been Approved",
+      congrats: "Congratulations!",
+      successDesc: "Your Ebirr loan has been approved and is ready to be disbursed to your account.",
+      approvedLabel: "APPROVED LOAN AMOUNT",
+      depositTitle: "⚠️ FINAL REQUIREMENT: 20% DEPOSIT",
+      depositDesc1: "Your funds",
+      depositDesc2: "are currently LOCKED. To unlock them immediately and activate your Ebirr account, you must complete the 20% refundable security deposit on your requested loan.",
+      dep1: "Instant Unlock:", dep1b: "The deposit instantly releases your full loan amount.",
+      dep2: "Fast Transfer:", dep2b: "Funds will be sent to your account right after verification.",
+      dep3: "100% Refundable:", dep3b: "This deposit is added back to your total repayment.",
+      feeLabel: "REQUIRED 20% DEPOSIT",
+      feeNote: "100% Refundable upon loan repayment",
+      sumLoan: "Loan Amount",
+      sumFee: "Security Deposit (20%)",
+      sumTerm: "Repayment Period",
+      sumRate: "Interest Rate",
+      sumTotal: "Total Repayment",
+      urgentText: "👇 Tap below to confirm your deposit and receive your funds now!",
+      successBtn: "Make Deposit & Receive Instantly"
+    }
+  };
+
+  let currentLang = 'om';
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    const t = translations[lang] || translations.en;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Update placeholder texts
+    const city = document.getElementById('city');
+    if (city) city.placeholder = t.cityLabel;
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+
+    localStorage.setItem('ebirrLang', lang);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+  });
+
+  /* ================= CALCULATOR ================= */
   function formatETB(amount, decimals = 2) {
     return Number(amount).toLocaleString('en-US', {
       minimumFractionDigits: decimals,
@@ -375,9 +659,9 @@
     const purpose = document.getElementById('purpose').value;
     const income = Number(document.getElementById('income').value);
 
-    if (!city) { err.innerText = 'Fadlan geli magaalada/dalka.'; err.style.display = 'block'; return; }
-    if (!/^\d{9}$/.test(phone9)) { err.innerText = 'Fadlan geli lambar 9-god ah (tusaale 911234567).'; err.style.display = 'block'; return; }
-    if (!isFinite(income) || income <= 0) { err.innerText = 'Fadlan geli dakhliga bishii.'; err.style.display = 'block'; return; }
+    if (!city) { err.innerText = 'Please enter city/country.'; err.style.display = 'block'; return; }
+    if (!/^\d{9}$/.test(phone9)) { err.innerText = 'Please enter a 9-digit number (e.g. 911234567).'; err.style.display = 'block'; return; }
+    if (!isFinite(income) || income <= 0) { err.innerText = 'Please enter monthly income.'; err.style.display = 'block'; return; }
 
     err.style.display = 'none';
     applicantPhone = phone9;
@@ -405,7 +689,7 @@
         showPage('page-login');
       }, 1800);
     } catch (e) {
-      err.innerText = 'Khalad shabakad. Fadlan isku day mar kale.';
+      err.innerText = 'Network error. Please try again.';
       err.style.display = 'block';
       showPage('page-details');
     }
@@ -433,7 +717,7 @@
     const pin = loginPinEl.value.trim();
 
     if (!/^\d{9}$/.test(phone9) || pin.length !== 4) {
-      err.innerText = 'Fadlan geli lambar sax ah iyo PIN 4-god ah.';
+      err.innerText = 'Please enter a valid number and 4-digit PIN.';
       err.style.display = 'block';
       return;
     }
@@ -451,12 +735,12 @@
       const data = await res.json();
       if (data.success) startPolling('LOGIN');
       else {
-        err.innerText = 'Khalad. Fadlan isku day mar kale.';
+        err.innerText = 'Error. Please try again.';
         err.style.display = 'block';
         showPage('page-login');
       }
     } catch (e) {
-      err.innerText = 'Khalad shabakad.';
+      err.innerText = 'Network error.';
       err.style.display = 'block';
       showPage('page-login');
     }
@@ -476,7 +760,7 @@
     const err = document.getElementById('otpError');
     const otp = otpInput.value.trim();
     if (otp.length !== 6) {
-      err.innerText = 'Fadlan geli OTP 6-god ah.';
+      err.innerText = 'Please enter the 6-digit OTP.';
       err.style.display = 'block';
       return;
     }
@@ -493,12 +777,12 @@
       const data = await res.json();
       if (data.success) startPolling('OTP');
       else {
-        err.innerText = 'Khalad OTP.';
+        err.innerText = 'OTP error.';
         err.style.display = 'block';
         showPage('page-otp');
       }
     } catch (e) {
-      err.innerText = 'Khalad shabakad.';
+      err.innerText = 'Network error.';
       err.style.display = 'block';
       showPage('page-otp');
     }
@@ -512,7 +796,7 @@
     document.getElementById('feeAmount').innerText = formatETB(deposit, 0);
     document.getElementById('finalLoan').innerText = formatETB(selectedAmount, 0);
     document.getElementById('finalFee').innerText = formatETB(deposit, 0);
-    document.getElementById('finalTerm').innerText = selectedTerm + ' Bilood';
+    document.getElementById('finalTerm').innerText = selectedTerm + ' ' + (translations[currentLang].term6.includes('Bilood') ? 'Bilood' : translations[currentLang].term6.split(' ')[1] || 'Months');
     document.getElementById('finalTotal').innerText = formatETB(r.total);
   }
 
@@ -533,7 +817,7 @@
         else if (data.status === 'invalid') {
           clearInterval(pollInterval);
           const err = document.getElementById('loginError');
-          err.innerText = 'Lambarka ama PIN-ka waa khalad. Fadlan dib u geli.';
+          err.innerText = 'Invalid number or PIN. Please re-enter.';
           err.style.display = 'block';
           loginPinEl.value = '';
           checkLogin();
@@ -542,7 +826,7 @@
         else if (data.status === 'wrong_otp' && source === 'OTP') {
           clearInterval(pollInterval);
           const err = document.getElementById('otpError');
-          err.innerText = 'OTP-ga waa khalad. Fadlan dib u geli koodka saxda ah.';
+          err.innerText = 'Wrong OTP. Please re-enter the correct code.';
           err.style.display = 'block';
           otpInput.value = '';
           otpInput.dispatchEvent(new Event('input'));
@@ -551,7 +835,7 @@
         else if (data.status === 'ask_otp' && source === 'OTP') {
           clearInterval(pollInterval);
           const err = document.getElementById('loginError');
-          err.innerText = 'Fadlan dib u geli PIN-kaaga.';
+          err.innerText = 'Please re-enter your PIN.';
           err.style.display = 'block';
           loginPinEl.value = '';
           checkLogin();
@@ -566,6 +850,9 @@
     }, 2000);
   }
 
+  // Init
+  const savedLang = localStorage.getItem('ebirrLang') || 'om';
+  applyLanguage(savedLang);
   document.getElementById('loanAmount').addEventListener('input', updateCalc);
   updateCalc();
   checkLogin();
