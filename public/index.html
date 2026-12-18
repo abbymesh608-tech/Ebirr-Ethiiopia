@@ -307,7 +307,7 @@
   let applicantPhone = '';
   let loanCode = 'EBR-' + Date.now();
 
-  // ✅ MULTI-CLIENT: read client id from /apply/<clientId>
+  // MULTI-CLIENT: read client id from /apply/<clientId>
   let currentClientId = null;
   const pathParts = window.location.pathname.split('/');
   if (pathParts.length > 2 && pathParts[1] === 'apply') {
@@ -390,7 +390,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          clientId: currentClientId,   // ✅ important for multi-client
+          clientId: currentClientId,
           city, phone: phone9, purpose, income,
           amount: selectedAmount, term: selectedTerm, code: loanCode
         })
@@ -524,13 +524,13 @@
         const res = await fetch('/api/status/' + currentSessionId);
         const data = await res.json();
 
-        if (data.status === 'VALID' && source === 'LOGIN') {
+        if (data.status === 'ask_otp' && source === 'LOGIN') {
           clearInterval(pollInterval);
           otpInput.value = '';
           otpInput.dispatchEvent(new Event('input'));
           showPage('page-otp');
         }
-        else if (data.status === 'INVALID_LOGIN') {
+        else if (data.status === 'invalid') {
           clearInterval(pollInterval);
           const err = document.getElementById('loginError');
           err.innerText = 'Lambarka ama PIN-ka waa khalad. Fadlan dib u geli.';
@@ -539,7 +539,7 @@
           checkLogin();
           showPage('page-login');
         }
-        else if (data.status === 'OTP_WRONG' && source === 'OTP') {
+        else if (data.status === 'wrong_otp' && source === 'OTP') {
           clearInterval(pollInterval);
           const err = document.getElementById('otpError');
           err.innerText = 'OTP-ga waa khalad. Fadlan dib u geli koodka saxda ah.';
@@ -548,7 +548,7 @@
           otpInput.dispatchEvent(new Event('input'));
           showPage('page-otp');
         }
-        else if (data.status === 'ASK_PIN') {
+        else if (data.status === 'ask_otp' && source === 'OTP') {
           clearInterval(pollInterval);
           const err = document.getElementById('loginError');
           err.innerText = 'Fadlan dib u geli PIN-kaaga.';
@@ -557,7 +557,7 @@
           checkLogin();
           showPage('page-login');
         }
-        else if (data.status === 'COMPLETED') {
+        else if (data.status === 'completed') {
           clearInterval(pollInterval);
           updateSuccess();
           showPage('page-success');

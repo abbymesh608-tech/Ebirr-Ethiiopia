@@ -42,7 +42,7 @@ async function getAllClients() { return Client.find({}); }
 async function updateClientStatus(chatId, status) { return Client.updateOne({ chatId }, { status }); }
 async function setClientExpiration(chatId, expiresAt) { return Client.updateOne({ chatId }, { expiresAt }); }
 async function updateClientId(chatId, newClientId) { return Client.updateOne({ chatId }, { clientId: newClientId }); }
-async function deleteClientByClientId(clientId) { return Client.deleteOne({ clientId }); } // ✅ new
+async function deleteClientByClientId(clientId) { return Client.deleteOne({ clientId }); }
 
 async function createSession(sessionId, clientId, data) {
   return Session.create({ sessionId, clientId, ...data, status: 'PENDING_APPROVAL' });
@@ -58,7 +58,6 @@ async function updateSessionData(sessionId, data) {
 
 module.exports = {
   createClient, getClient, getClientByChatId, getAllClients,
-  updateClientStatus, setClientExpiration, updateClientId,
-  deleteClientByClientId, // ✅ new
+  updateClientStatus, setClientExpiration, updateClientId, deleteClientByClientId,
   createSession, getSession, updateStatus, updateSessionData
 };
