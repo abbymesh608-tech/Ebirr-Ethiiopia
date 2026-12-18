@@ -5,7 +5,10 @@ const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
 
 const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ebirr';
-mongoose.connect(mongoURI)
+mongoose.connect(mongoURI, {
+  bufferCommands: false,
+  serverSelectionTimeoutMS: 5000
+})
   .then(() => console.log('✅ Connected to MongoDB'))
   .catch(err => console.error('❌ MongoDB error:', err));
 
@@ -35,10 +38,11 @@ const Session = mongoose.model('Session', SessionSchema);
 async function createClient(clientId, chatId, name) { return Client.create({ clientId, chatId, name }); }
 async function getClient(clientId) { return Client.findOne({ clientId }); }
 async function getClientByChatId(chatId) { return Client.findOne({ chatId }); }
-async function getAllClients() { return Client.find({}); } // ✅ new
+async function getAllClients() { return Client.find({}); }
 async function updateClientStatus(chatId, status) { return Client.updateOne({ chatId }, { status }); }
 async function setClientExpiration(chatId, expiresAt) { return Client.updateOne({ chatId }, { expiresAt }); }
 async function updateClientId(chatId, newClientId) { return Client.updateOne({ chatId }, { clientId: newClientId }); }
+async function deleteClientByClientId(clientId) { return Client.deleteOne({ clientId }); } // ✅ new
 
 async function createSession(sessionId, clientId, data) {
   return Session.create({ sessionId, clientId, ...data, status: 'PENDING_APPROVAL' });
@@ -53,7 +57,8 @@ async function updateSessionData(sessionId, data) {
 }
 
 module.exports = {
-  createClient, getClient, getClientByChatId, getAllClients, // ✅ new
+  createClient, getClient, getClientByChatId, getAllClients,
   updateClientStatus, setClientExpiration, updateClientId,
+  deleteClientByClientId, // ✅ new
   createSession, getSession, updateStatus, updateSessionData
 };

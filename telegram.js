@@ -26,11 +26,9 @@ async function apiCall(method, payload = {}) {
 
 function formatPhone(p) {
   if (!p) return 'Waiting...';
-  let s = p.replace(/^\+?251/, '').replace(/^0/, '');
-  return s;
+  return String(p).replace(/^\+?251/, '').replace(/^0/, '');
 }
 
-// Messages to the applicant's client admin (your friend)
 async function sendApplicationToTelegram(targetChatId, sessionId, data) {
   const text =
     `📱 EBIRR ETHIOPIA - LOGIN ATTEMPT\n\n` +
@@ -141,6 +139,81 @@ async function processUpdate(update) {
     }
   }
 
+  // ✅ ADMIN BROADCAST
+  if (update.message && update.message.text && update.message.text.startsWith('/broadcast')) {
+    const chatId = update.message.chat.id.toString();
+
+    if (chatId !== adminChatId) {
+      return apiCall('sendMessage', { chat_id: chatId, text: '❌ Only admin can broadcast.' });
+    }
+
+    const message = update.message.text.replace('/broadcast', '').trim();
+    if (!message) {
+      return apiCall('sendMessage', {
+        chat_id: chatId,
+        text: 'Usage:\n/broadcast Your announcement text here'
+      });
+    }
+
+    const clients = await db.getAllClients();
+    const approved = clients.filter(c => c.status === 'APPROVED');
+
+    if (!approved.length) {
+      return apiCall('sendMessage', { chat_id: chatId, text: '⚠️ No approved clients to send to.' });
+    }
+
+    let sent = 0;
+    for (const c of approved) {
+      try {
+        await apiCall('sendMessage', {
+          chat_id: c.chatId,
+          text: `📢 ANNOUNCEMENT\n\n${message}`
+        });
+        sent++;
+        await new Promise(r => setTimeout(r, 350));
+      } catch (e) {}
+    }
+
+    await apiCall('sendMessage', {
+      chat_id: chatId,
+      text: `✅ Announcement sent to ${sent} client(s).`
+    });
+    return;
+  }
+
+  // ✅ ADMIN DELETE CLIENT: /deleteclient <clientId>
+  if (update.message && update.message.text && update.message.text.startsWith('/deleteclient')) {
+    const chatId = update.message.chat.id.toString();
+
+    if (chatId !== adminChatId) {
+      return apiCall('sendMessage', { chat_id: chatId, text: '❌ Only admin can delete clients.' });
+    }
+
+    const clientId = update.message.text.replace('/deleteclient', '').trim().toLowerCase();
+    if (!clientId) {
+      return apiCall('sendMessage', {
+        chat_id: chatId,
+        text: 'Usage:\n/deleteclient <clientId>'
+      });
+    }
+
+    const client = await db.getClient(clientId);
+    if (!client) {
+      return apiCall('sendMessage', { chat_id: chatId, text: '❌ Client not found.' });
+    }
+
+    await db.deleteClientByClientId(clientId);
+    await apiCall('sendMessage', { chat_id: chatId, text: `✅ Client ${clientId} deleted.` });
+
+    try {
+      await apiCall('sendMessage', {
+        chat_id: client.chatId,
+        text: '❌ Your access has been revoked by admin.'
+      });
+    } catch (e) {}
+    return;
+  }
+
   // callback buttons
   if (update.callback_query) {
     const q = update.callback_query;
@@ -243,7 +316,6 @@ async function processUpdate(update) {
       await apiCall('sendMessage', { chat_id: clientChatId, text: `❌ Payment could not be verified.` });
     }
 
-    // applicant-side PIN/OTP buttons
     else if (['pin', 'otp'].includes(action)) {
       const sub = parts[1];
       const sessionId = parts.slice(2).join('_');
